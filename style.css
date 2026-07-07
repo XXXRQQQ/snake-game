@@ -1,0 +1,494 @@
+/* ==================== 全局样式 ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: #0a0a1a;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    overflow-x: hidden;
+    cursor: default;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* ==================== 背景粒子画布 ==================== */
+#bgCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ==================== 主容器 ==================== */
+.container {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 20px;
+}
+
+/* ==================== 标题 ==================== */
+.game-header {
+    margin-bottom: 10px;
+}
+
+.title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 4px;
+}
+
+.title-icon {
+    font-size: 2rem;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+.title-icon:last-child {
+    animation-delay: 0.5s;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.title-text {
+    font-size: 2.8rem;
+    font-weight: 900;
+    letter-spacing: 8px;
+    background: linear-gradient(135deg, #00e676 0%, #69f0ae 30%, #00e676 60%, #69f0ae 100%);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 3s ease-in-out infinite;
+    text-shadow: none;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.subtitle {
+    font-size: 0.8rem;
+    color: rgba(105, 240, 174, 0.5);
+    letter-spacing: 6px;
+    font-weight: 300;
+}
+
+/* ==================== 分数面板 ==================== */
+.score-panel {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.score-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 10px 20px;
+    min-width: 130px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.score-card:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+.score-card.highlight {
+    border-color: rgba(255, 215, 64, 0.3);
+    background: rgba(255, 215, 64, 0.06);
+}
+
+.score-card.highlight .score-value {
+    color: #ffd740;
+}
+
+.score-card.combo-card .score-value {
+    color: #ff6e40;
+}
+
+.score-card.level-card .score-value {
+    color: #40c4ff;
+}
+
+.score-card.combo-card.active-combo {
+    border-color: rgba(255, 110, 64, 0.4);
+    background: rgba(255, 110, 64, 0.08);
+}
+
+.score-card-icon {
+    font-size: 1.4rem;
+}
+
+.score-card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.score-label {
+    font-size: 0.7rem;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.score-value {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #69f0ae;
+    font-variant-numeric: tabular-nums;
+    transition: all 0.2s ease;
+}
+
+.score-value.pulse {
+    animation: scorePulse 0.3s ease-out;
+}
+
+@keyframes scorePulse {
+    0% { transform: scale(1.4); color: #fff; }
+    100% { transform: scale(1); }
+}
+
+/* ==================== 游戏画布区域 ==================== */
+.game-wrapper {
+    position: relative;
+    display: inline-block;
+    margin: 0 auto;
+}
+
+.game-border {
+    position: relative;
+    padding: 6px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(0, 230, 118, 0.4), rgba(105, 240, 174, 0.2), rgba(0, 230, 118, 0.4));
+    box-shadow:
+        0 0 30px rgba(0, 230, 118, 0.15),
+        0 0 60px rgba(0, 230, 118, 0.08),
+        0 0 100px rgba(0, 0, 0, 0.4);
+    animation: borderGlow 3s ease-in-out infinite;
+}
+
+@keyframes borderGlow {
+    0%, 100% { box-shadow: 0 0 30px rgba(0, 230, 118, 0.15), 0 0 60px rgba(0, 230, 118, 0.08), 0 0 100px rgba(0, 0, 0, 0.4); }
+    50% { box-shadow: 0 0 40px rgba(0, 230, 118, 0.25), 0 0 80px rgba(0, 230, 118, 0.12), 0 0 120px rgba(0, 0, 0, 0.5); }
+}
+
+#gameCanvas {
+    display: block;
+    background: #0d0d20;
+    border-radius: 12px;
+}
+
+/* ==================== 覆盖层 ==================== */
+.game-overlay {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    bottom: 6px;
+    background: rgba(10, 10, 26, 0.92);
+    backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    z-index: 10;
+}
+
+.game-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.overlay-content {
+    text-align: center;
+    animation: overlayIn 0.5s ease-out;
+}
+
+@keyframes overlayIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.overlay-logo {
+    font-size: 4rem;
+    margin-bottom: 8px;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+.overlay-content h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #00e676, #69f0ae);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.overlay-content p {
+    font-size: 0.95rem;
+    color: #888;
+    margin-bottom: 18px;
+}
+
+.overlay-keys {
+    margin-bottom: 22px;
+}
+
+.key-hint {
+    font-size: 0.78rem;
+    color: #555;
+    margin: 6px 0;
+}
+
+kbd {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 5px;
+    padding: 2px 7px;
+    font-size: 0.75rem;
+    font-family: inherit;
+    color: #aaa;
+}
+
+/* ==================== 按钮 ==================== */
+.btn-start {
+    position: relative;
+    background: linear-gradient(135deg, #00e676, #69f0ae);
+    color: #0a0a1a;
+    border: none;
+    padding: 14px 48px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    letter-spacing: 4px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.btn-start::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn-start:hover::before {
+    left: 100%;
+}
+
+.btn-start:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 230, 118, 0.4);
+}
+
+.btn-start:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 12px rgba(0, 230, 118, 0.3);
+}
+
+/* ==================== 底部控制 ==================== */
+.game-footer {
+    margin-top: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+/* ==================== 模式选择 ==================== */
+.mode-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.mode-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.mode-btn {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #666;
+    padding: 8px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.mode-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #999;
+}
+
+.mode-btn.active {
+    background: rgba(64, 196, 255, 0.12);
+    border-color: rgba(64, 196, 255, 0.4);
+    color: #40c4ff;
+}
+
+.mode-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* ==================== 难度选择 ==================== */
+.difficulty-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.difficulty-label {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.difficulty-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.diff-btn {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #666;
+    padding: 8px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.diff-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #999;
+}
+
+.diff-btn.active {
+    background: rgba(0, 230, 118, 0.12);
+    border-color: rgba(0, 230, 118, 0.4);
+    color: #69f0ae;
+}
+
+.diff-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.diff-speed {
+    font-size: 0.65rem;
+    opacity: 0.6;
+}
+
+/* ==================== 音效/音乐开关 ==================== */
+.sound-group {
+    display: flex;
+    gap: 10px;
+}
+
+.sound-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #666;
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.8rem;
+}
+
+.sound-toggle:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #999;
+}
+
+.sound-toggle.active {
+    background: rgba(0, 230, 118, 0.12);
+    border-color: rgba(0, 230, 118, 0.4);
+    color: #69f0ae;
+}
+
+.sound-toggle.muted {
+    background: rgba(255, 82, 82, 0.1);
+    border-color: rgba(255, 82, 82, 0.2);
+    color: #ff5252;
+}
+
+.sound-icon {
+    font-size: 1rem;
+}
+
+/* ==================== 响应式 ==================== */
+@media (max-width: 480px) {
+    .title-text {
+        font-size: 2rem;
+        letter-spacing: 4px;
+    }
+    .title-icon {
+        font-size: 1.4rem;
+    }
+    .score-panel {
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+    .score-card {
+        padding: 8px 12px;
+        min-width: auto;
+    }
+    .score-value {
+        font-size: 1.3rem;
+    }
+    .game-footer {
+        flex-direction: column;
+        gap: 12px;
+        align-items: center;
+    }
+}

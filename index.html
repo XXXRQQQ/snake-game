@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐍 贪吃蛇 - 经典重现</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 背景装饰粒子 -->
+    <canvas id="bgCanvas"></canvas>
+
+    <div class="container">
+        <!-- 标题区 -->
+        <div class="game-header">
+            <h1 class="title">
+                <span class="title-icon">🐍</span>
+                <span class="title-text">贪 吃 蛇</span>
+                <span class="title-icon">🐍</span>
+            </h1>
+            <p class="subtitle">CLASSIC SNAKE GAME</p>
+        </div>
+
+        <!-- 分数面板 -->
+        <div class="score-panel">
+            <div class="score-card">
+                <div class="score-card-icon">🍎</div>
+                <div class="score-card-body">
+                    <span class="score-label">当前分数</span>
+                    <span class="score-value" id="score">0</span>
+                </div>
+            </div>
+            <div class="score-card highlight">
+                <div class="score-card-icon">🏆</div>
+                <div class="score-card-body">
+                    <span class="score-label">最高记录</span>
+                    <span class="score-value" id="highScore">0</span>
+                </div>
+            </div>
+            <div class="score-card">
+                <div class="score-card-icon">📏</div>
+                <div class="score-card-body">
+                    <span class="score-label">蛇身长度</span>
+                    <span class="score-value" id="lengthDisplay">3</span>
+                </div>
+            </div>
+            <div class="score-card combo-card" id="comboCard">
+                <div class="score-card-icon">🔥</div>
+                <div class="score-card-body">
+                    <span class="score-label">连击</span>
+                    <span class="score-value" id="comboDisplay">x1</span>
+                </div>
+            </div>
+            <div class="score-card level-card" id="levelCard">
+                <div class="score-card-icon">⭐</div>
+                <div class="score-card-body">
+                    <span class="score-label">等级</span>
+                    <span class="score-value" id="levelDisplay">Lv.1</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 游戏画布区域 -->
+        <div class="game-wrapper">
+            <div class="game-border">
+                <canvas id="gameCanvas"></canvas>
+                <div class="game-overlay" id="gameOverlay">
+                    <div class="overlay-content">
+                        <div class="overlay-logo">🐍</div>
+                        <h2 id="overlayTitle">贪 吃 蛇</h2>
+                        <p id="overlayText">按 空格键 开始游戏</p>
+                        <div class="overlay-keys">
+                            <div class="key-hint">
+                                <kbd>↑↓←→</kbd> 或 <kbd>W A S D</kbd> 移动
+                            </div>
+                            <div class="key-hint">
+                                <kbd>Shift</kbd> 加速 &nbsp; <kbd>空格</kbd> 暂停 &nbsp; <kbd>R</kbd> 重新开始
+                            </div>
+                        </div>
+                        <button class="btn-start" id="btnStart">
+                            <span>开 始 游 戏</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部控制 -->
+        <div class="game-footer">
+            <div class="mode-group">
+                <span class="difficulty-label">🎮 游戏模式</span>
+                <div class="mode-buttons">
+                    <button class="mode-btn active" data-mode="classic">
+                        <span class="mode-name">经典</span>
+                    </button>
+                    <button class="mode-btn" data-mode="maze">
+                        <span class="mode-name">迷宫</span>
+                    </button>
+                    <button class="mode-btn" data-mode="wrap">
+                        <span class="mode-name">穿墙</span>
+                    </button>
+                </div>
+            </div>
+            <div class="difficulty-group">
+                <span class="difficulty-label">⚡ 难度</span>
+                <div class="difficulty-buttons">
+                    <button class="diff-btn" data-difficulty="easy">
+                        <span class="diff-name">简单</span>
+                        <span class="diff-speed">慢速</span>
+                    </button>
+                    <button class="diff-btn active" data-difficulty="normal">
+                        <span class="diff-name">普通</span>
+                        <span class="diff-speed">中速</span>
+                    </button>
+                    <button class="diff-btn" data-difficulty="hard">
+                        <span class="diff-name">困难</span>
+                        <span class="diff-speed">快速</span>
+                    </button>
+                </div>
+            </div>
+            <div class="sound-group">
+                <button class="sound-toggle active" id="soundToggle" title="音效开关">
+                    <span class="sound-icon">🔊</span>
+                    <span class="sound-text">音效</span>
+                </button>
+                <button class="sound-toggle active" id="musicToggle" title="音乐开关">
+                    <span class="sound-icon">🎵</span>
+                    <span class="sound-text">音乐</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
